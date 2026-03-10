@@ -1,0 +1,108 @@
+/* Configuração Base Cyberpunk */
+:root {
+  --neon-pink: #ff00ff;
+  --neon-cyan: #00fbff;
+  --bg-dark: #050a10;
+  --panel-bg: rgba(13, 18, 27, 0.9);
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: #050a10; /* Fundo escuro fixo */
+}
+
+#root {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;    /* Centraliza horizontalmente */
+  justify-content: center; /* Centraliza verticalmente */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Animação de Glitch para o Título */
+@keyframes glitch {
+  0% { text-shadow: 2px 2px var(--neon-pink), -2px -2px var(--neon-cyan); }
+  25% { text-shadow: -2px 2px var(--neon-pink), 2px -2px var(--neon-cyan); }
+  50% { text-shadow: 2px -2px var(--neon-pink), -2px 2px var(--neon-cyan); }
+  75% { text-shadow: -2px -2px var(--neon-pink), 2px 2px var(--neon-cyan); }
+  100% { text-shadow: 2px 2px var(--neon-pink), -2px -2px var(--neon-cyan); }
+}
+
+h3, h1 {
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  animation: glitch 1s infinite;
+  filter: drop-shadow(0 0 10px var(--neon-cyan));
+}
+
+/* Logos e Animações Neon */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  filter: drop-shadow(0 0 1rem var(--neon-cyan));
+  transition: all 0.5s ease;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2.5rem var(--neon-pink));
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Card e Painéis com efeito de vidro (Glassmorphism) */
+.MuiPaper-root {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--neon-pink) !important;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.2) !important;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Linha de Scanline (aquela barra que sobe e desce na tela) */
+.MuiPaper-root::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 251, 255, 0.5);
+  box-shadow: 0 0 10px var(--neon-cyan);
+  animation: scanline 4s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes scanline {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* Estilização da lista de hábitos concluídos */
+.habit-completed {
+  color: var(--neon-pink) !important;
+  text-shadow: 0 0 10px var(--neon-pink);
+  transition: all 0.4s ease;
+}
+
+/* Customização dos Botões */
+.MuiButton-contained {
+  background: var(--neon-cyan) !important;
+  color: #000 !important;
+  font-weight: bold !important;
+  clip-path: polygon(15% 0, 100% 0, 100% 70%, 85% 100%, 0 100%, 0 30%);
+  transition: 0.3s !important;
+}
+
+.MuiButton-contained:hover {
+  background: var(--neon-pink) !important;
+  box-shadow: 0 0 20px var(--neon-pink) !important;
+}
